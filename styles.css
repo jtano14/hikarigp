@@ -92,3 +92,5 @@ html{overflow-x:clip;scrollbar-gutter:stable}
 /* Slower hero reel */
 .hero-track{animation-duration:120s}
 .hero-track:nth-child(even){animation-duration:145s}
+
+.hero-tile{position:relative;overflow:hidden}.hero-photo{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-tile.has-photo .hero-photo{display:block}.hero-tile.has-photo svg,.hero-tile.has-photo span{visibility:hidden}
