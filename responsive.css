@@ -7,3 +7,17 @@
 .preview h1{font-size:clamp(40px,10vw,76px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:800px){
+.hero{min-height:max(500px,calc(100svh - var(--header-height)));padding:64px 6% 90px}
+.hero h1{font-size:clamp(42px,10vw,76px)}
+.hero-tile{width:150px}
+.hero-tile svg{width:30px;height:30px}
+.hero-tile span{font-size:9px}
+.hero-track:nth-child(n+7){display:none}
+.hero-pause{right:14px;bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){
+.hero-track{animation:none}
+.hero-cta{transition:none}
+}
