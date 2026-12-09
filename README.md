@@ -12,4 +12,6 @@ Palette: #101010, #142B49, #285B91, #168CFF, #A8CBEF, #F2F3F5, #FFFFFF. Inter ty
 Header; hero; company introduction; counters; rotating cube; services; sourcing network; project experience; corporate profile; FAQ; contact; footer.
 
 ## Status
-Phase 1 header foundation committed; browser testing and approval pending. Hero and remaining sections pending. Inter currently loaded from Google Fonts; local hosting can follow. Japanese language indicator is a placeholder. Domain hikarigp.co.jp and Sakura email remain unchanged. Production hosting, animation licensing and contact form processing pending.
+Phase 1 header foundation committed; browser testing and approval pending. Phase 2 original icon-grid hero committed; visual testing pending. Remaining sections pending. Inter currently loaded from Google Fonts; local hosting can follow. Japanese language indicator is a placeholder. Domain hikarigp.co.jp and Sakura email remain unchanged. Production hosting, animation licensing and contact form processing pending.
+
+Hero uses independently written CSS and JavaScript, inline industry icons, alternating tracks, pointer-responsive movement, pause control and reduced-motion support. No external animation library used. Care imagery is illustrative; service scope remains subject to confirmation.
