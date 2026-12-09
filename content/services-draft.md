@@ -1,21 +1,33 @@
-# English website copy — review draft
+# English website copy — management review draft
 
 ## Company
-### Building Japan’s workforce.
-HIKARI Global Partners connects international talent with Japanese employers. Drawing on more than 15 years of leadership experience in international workforce recruitment, we help businesses address staffing needs and build teams for the future.
+### Building Japan's workforce.
+HIKARI Global Partners connects international talent with Japanese employers. With over 30 years of combined industry experience across our leadership team, we bring international recruitment knowledge and an understanding of Japan's employment environment to the workforce challenges facing businesses today.
 
 ## Services
-### Technical and engineering talent
-Our focus includes mechanical, electrical, chemical and manufacturing engineering, CAD design and production technology. We work to match candidates' technical backgrounds with the requirements of Japanese workplaces.
+### 01 Engineering and technical talent
+We focus on connecting employers with international engineering professionals whose education, technical skills and experience match the role. Target disciplines include mechanical, electrical, chemical and process engineering, manufacturing, CAD, plant design and production technology.
 
-### IT and digital talent
-We aim to connect employers with international software, infrastructure and systems professionals, with attention to technical capability, communication and the working environment.
+### 02 IT and digital talent
+We aim to source software, infrastructure and systems professionals based on employers' technical requirements, operational processes and team needs. Candidate assessment should consider practical experience, specialist knowledge and communication skills.
 
-### Skilled and service-sector personnel
-We support workforce needs in food and beverage operations and aim to expand into other suitable sectors. Employment arrangements and residence status must match the role and applicable requirements.
+### 03 Skilled workforce solutions
+We support workforce needs in food and beverage operations and aim to expand into eligible industrial and service occupations. Where appropriate, recruitment may involve the Specified Skilled Worker residence status, subject to eligibility and confirmed service arrangements.
 
-### International sourcing and integration
-Our sourcing focus spans India, Indonesia, Myanmar, Vietnam and Malaysia. Our proposed approach covers understanding employer requirements, candidate assessment, coordination before employment and communication after placement, subject to confirmed service scope.
+### 04 International recruitment and workforce integration
+Our sourcing focus spans India, Indonesia, Myanmar, Vietnam and Malaysia. We aim to understand employer requirements, assess candidate suitability and coordinate preparation for employment. Effective integration depends on clear communication, workplace orientation and ongoing cooperation.
 
-## Editorial checks before publication
-Reference: https://kaiseisolution.co.jp/service/ — service taxonomy and recruitment/retention themes only. Original HIKARI copy, not a translation. Do not claim Kaisei's track record, training partnerships, interpreter staffing or immigration support as HIKARI capabilities. Confirm placement license, dispatch license, SSW support arrangements, sourcing relationships and actual post-placement scope. Do not name clients without permission. Care sector not confirmed.
+## Proposed recruitment process — Abe review
+1. Understand the employer's role, skill requirements and working conditions.
+2. Identify suitable candidates through international sourcing channels.
+3. Assess qualifications, experience, language ability and role fit.
+4. Coordinate interviews and employment arrangements.
+5. Coordinate applicable residence-status procedures with authorized parties.
+6. Support workplace orientation and ongoing communication where agreed.
+
+## Additional service concepts — confirm before publication
+Multilingual interpretation, translation of workplace instructions and safety materials, arrival coordination, administrative guidance, employee retention support and training coordination. Do not present these as established in-house capabilities until confirmed.
+
+## Editorial checks
+30+ years combined leadership experience confirmed by Jeff; distinguish from corporate age. Confirm dispatch and placement licenses, SSW support arrangements, sourcing relationships and post-placement scope. Do not name clients without permission. Care sector not confirmed.
+Reference reviewed: https://kaiseisolution.co.jp/service/ — engineering and IT role taxonomy, matching, retention, interpretation and arrival support concepts. Original English copy; no competitor-specific claims, outdated statistics or nationality stereotypes.
