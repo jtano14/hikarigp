@@ -66,3 +66,26 @@ window.addEventListener('resize',queueCube);
 motion.addEventListener('change',queueCube);
 queueCube();
 }
+
+/* Scroll-responsive pixel artwork */
+const pixelArt=document.querySelector('.pixel-art');
+if(pixelArt){
+const pixels=[...pixelArt.querySelectorAll('rect')];
+const palette=['#101010','#142B49','#285B91','#168CFF','#A8CBEF'];
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+let pending=false;
+function paintPixels(){
+pending=false;
+const r=pixelArt.getBoundingClientRect();
+const progress=reduce.matches?1:Math.max(0,Math.min(1,(innerHeight*.92-r.top)/(r.height+innerHeight*.35)));
+pixels.forEach((p,i)=>{
+const t=Math.max(0,Math.min(1,(progress-Number(p.dataset.order)*.72)/.28));
+p.style.fill=palette[Math.min(4,Math.floor(t*4.99))===4?1+i%4:Math.min(3,Math.floor(t*4.99))];
+});
+}
+function queuePixels(){if(!pending){pending=true;requestAnimationFrame(paintPixels);}}
+window.addEventListener('scroll',queuePixels,{passive:true});
+window.addEventListener('resize',queuePixels);
+reduce.addEventListener('change',queuePixels);
+queuePixels();
+}
