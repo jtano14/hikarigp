@@ -26,9 +26,9 @@ const icons=[
 ['CARE','<path d="M20 33L6 19C-2 8 12 2 20 12 28 2 42 8 34 19zM9 20h7l3-6 4 12 3-6h5"/>'],
 ['GLOBAL TALENT','<circle cx="20" cy="20" r="15"/><ellipse cx="20" cy="20" rx="7" ry="15"/><path d="M5 20h30M9 11h22M9 29h22"/>']
 ];
-for(let row=0;row<10;row++){
+for(let row=0;row<14;row++){
 const track=document.createElement('div');track.className='hero-track';
-const tiles=Array.from({length:14},(_,i)=>{const [label,shape]=icons[(i+row*3)%icons.length];return '<div class="hero-tile"><svg viewBox="0 0 40 40">'+shape+'</svg><span>'+label+'</span></div>';}).join('');
+const tiles=Array.from({length:28},(_,i)=>{const [label,shape]=icons[(i+row*3)%icons.length];return '<div class="hero-tile"><svg viewBox="0 0 40 40">'+shape+'</svg><span>'+label+'</span></div>';}).join('');
 track.innerHTML=tiles+tiles;plane.append(track);
 }
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -41,7 +41,28 @@ hero.addEventListener('pointermove',event=>{
 if(paused||reduced.matches||event.pointerType!=='mouse')return;
 const rect=hero.getBoundingClientRect();
 const x=(event.clientX-rect.left)/rect.width-.5,y=(event.clientY-rect.top)/rect.height-.5;
-plane.style.transform='translate(calc(-50% + '+x*24+'px),calc(-50% + '+y*24+'px)) rotate(-12deg)';
+plane.style.transform='translate(calc(-50% + '+x*12+'px),calc(-50% + '+y*12+'px)) rotate(-12deg)';
 });
-hero.addEventListener('pointerleave',()=>{plane.style.transform='';});
+hero.addEventListener('pointerleave',()=>{});
+}
+
+/* Phase 3: scroll-driven cube */
+const cubeSection=document.querySelector('.cube-section');
+const cubeObject=document.querySelector('.cube-object');
+if(cubeSection&&cubeObject){
+const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false;
+function updateCube(){
+queued=false;
+if(motion.matches)return;
+const rect=cubeSection.getBoundingClientRect();
+const travel=Math.max(1,rect.height-cubeSection.querySelector('.cube-stage').offsetHeight);
+const progress=Math.max(0,Math.min(1,-rect.top/travel));
+cubeObject.style.transform='rotateX('+(-18+Math.sin(progress*Math.PI*2)*65)+'deg) rotateY('+(-28-progress*450)+'deg)';
+}
+function queueCube(){if(!queued){queued=true;requestAnimationFrame(updateCube);}}
+window.addEventListener('scroll',queueCube,{passive:true});
+window.addEventListener('resize',queueCube);
+motion.addEventListener('change',queueCube);
+queueCube();
 }
