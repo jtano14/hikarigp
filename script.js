@@ -85,3 +85,16 @@ window.addEventListener('resize',queuePixels);
 reduce.addEventListener('change',queuePixels);
 queuePixels();
 }
+
+/* Corporate profile text unfold */
+(()=>{
+const link=document.querySelector('.corporate-profile-link');
+if(!link)return;
+const label=link.querySelector('.fold-label');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const letters=Array.from(label.textContent,c=>{const span=document.createElement('span');span.className='fold-letter';span.textContent=c===' '?'\u00a0':c;return span;});
+label.replaceChildren(...letters);
+function play(){if(reduced.matches||!Element.prototype.animate)return;letters.forEach((letter,i)=>{letter.getAnimations().forEach(a=>a.cancel());letter.animate([{transform:'perspective(700px) rotateX(-92deg)',opacity:.15},{transform:'perspective(700px) rotateX(0deg)',opacity:1}],{duration:550,delay:i*35,easing:'cubic-bezier(.2,.75,.25,1)',fill:'both'});});}
+link.addEventListener('mouseenter',play);link.addEventListener('focus',play);
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){play();observer.disconnect();}},{threshold:.5});observer.observe(link);}
+})();
