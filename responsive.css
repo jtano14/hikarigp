@@ -32,3 +32,6 @@
 .cube-scene{--cube-size:clamp(140px,45vw,240px)}
 }
 @media(prefers-reduced-motion:reduce){.cube-section{height:auto}.cube-stage{position:relative;top:auto;height:auto;min-height:560px}.cube-object{transform:rotateX(-18deg) rotateY(-28deg)!important}}
+
+@media(max-width:800px){.company-intro{grid-template-columns:minmax(0,1fr);gap:20px}.company-bottom{grid-template-columns:minmax(0,1fr);gap:28px}.company-stat strong{font-size:clamp(38px,10vw,76px)}.pixel-art{max-width:210px}.company-section{padding:40px 6%;border-radius:16px 16px 0 0;margin-top:-16px}}
+@media(prefers-reduced-motion:reduce),(max-height:620px){.hero{position:relative;top:auto}.company-section{margin-top:0;border-radius:0}}
