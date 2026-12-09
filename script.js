@@ -29,7 +29,9 @@ const icons=[
 for(let row=0;row<14;row++){
 const track=document.createElement('div');track.className='hero-track';
 const photos=['engineering','it','service','chemical','manufacturing','global','laboratory'];
-const tiles=Array.from({length:28},(_,i)=>{const [label,shape]=icons[(i+row*3)%icons.length];const photo=(i+row)%4===0?'<img class="hero-photo" alt="" src="hikari-hero-assets/assets/images/hero/'+photos[(Math.floor(i/4)+row)%photos.length]+'.webp">':'';return '<div class="hero-tile">'+photo+'<svg viewBox="0 0 40 40">'+shape+'</svg><span>'+label+'</span></div>';}).join('');
+const positions=[0,4,9,12,16,21,25];
+const offset=[0,2,1,3,0,3,1,2,0,2,3,1,0,3][row];
+const tiles=Array.from({length:28},(_,i)=>{const [label,shape]=icons[(i+row*3)%icons.length];const slot=positions.indexOf((i+offset)%28);const photo=slot!==-1?'<img class="hero-photo" alt="" src="hikari-hero-assets/assets/images/hero/'+photos[(slot*3+row*2)%photos.length]+'.webp">':'';return '<div class="hero-tile">'+photo+'<svg viewBox="0 0 40 40">'+shape+'</svg><span>'+label+'</span></div>';}).join('');
 track.innerHTML=tiles+tiles;track.querySelectorAll('.hero-photo').forEach(img=>{img.addEventListener('load',()=>img.parentElement.classList.add('has-photo'));img.addEventListener('error',()=>img.remove());if(img.complete){if(img.naturalWidth)img.parentElement.classList.add('has-photo');else img.remove();}});plane.append(track);
 }
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -38,13 +40,6 @@ function syncMotion(){hero.classList.toggle('is-paused',paused||reduced.matches)
 pause.addEventListener('click',()=>{paused=!paused;syncMotion();});
 reduced.addEventListener('change',syncMotion);syncMotion();
 if('IntersectionObserver' in window){new IntersectionObserver(([entry])=>hero.classList.toggle('is-offscreen',!entry.isIntersecting)).observe(hero);}
-hero.addEventListener('pointermove',event=>{
-if(paused||reduced.matches||event.pointerType!=='mouse')return;
-const rect=hero.getBoundingClientRect();
-const x=(event.clientX-rect.left)/rect.width-.5,y=(event.clientY-rect.top)/rect.height-.5;
-plane.style.transform='translate(calc(-50% + '+x*12+'px),calc(-50% + '+y*12+'px)) rotate(-12deg)';
-});
-hero.addEventListener('pointerleave',()=>{});
 }
 
 /* Phase 3: scroll-driven cube */
