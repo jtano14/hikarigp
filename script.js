@@ -28,8 +28,9 @@ const icons=[
 ];
 for(let row=0;row<14;row++){
 const track=document.createElement('div');track.className='hero-track';
-const tiles=Array.from({length:28},(_,i)=>{const [label,shape]=icons[(i+row*3)%icons.length];return '<div class="hero-tile"><svg viewBox="0 0 40 40">'+shape+'</svg><span>'+label+'</span></div>';}).join('');
-track.innerHTML=tiles+tiles;plane.append(track);
+const photos=['engineering','it','service','chemical','manufacturing','global','laboratory'];
+const tiles=Array.from({length:28},(_,i)=>{const [label,shape]=icons[(i+row*3)%icons.length];const photo=(i+row)%4===0?'<img class="hero-photo" alt="" src="assets/images/hero/'+photos[(Math.floor(i/4)+row)%photos.length]+'.webp">':'';return '<div class="hero-tile">'+photo+'<svg viewBox="0 0 40 40">'+shape+'</svg><span>'+label+'</span></div>';}).join('');
+track.innerHTML=tiles+tiles;track.querySelectorAll('.hero-photo').forEach(img=>{img.addEventListener('load',()=>img.parentElement.classList.add('has-photo'));img.addEventListener('error',()=>img.remove());});plane.append(track);
 }
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 let paused=false;
