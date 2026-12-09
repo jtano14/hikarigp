@@ -21,3 +21,14 @@
 .hero-track{animation:none}
 .hero-cta{transition:none}
 }
+
+@media(max-width:800px){
+.site-nav{font-size:19px;gap:20px}
+.company-intro{grid-template-columns:1fr;gap:20px}
+.company-stats{margin-top:45px;gap:12px}
+.company-stat strong{font-size:clamp(38px,11vw,85px)}
+.company-stat p{font-size:13px}
+.cube-stage{grid-template-columns:1fr;align-content:center;gap:40px}
+.cube-scene{--cube-size:clamp(140px,45vw,240px)}
+}
+@media(prefers-reduced-motion:reduce){.cube-section{height:auto}.cube-stage{position:relative;top:auto;height:auto;min-height:560px}.cube-object{transform:rotateX(-18deg) rotateY(-28deg)!important}}
