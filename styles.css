@@ -19,3 +19,25 @@ button{font:inherit}
 .preview h1{font-size:clamp(42px,8vw,120px);line-height:.98;letter-spacing:-.06em;margin:0}
 .preview h1 span,.preview p{color:var(--light-blue)}
 .pending{padding:40px 5%;border-bottom:1px solid var(--silver)}
+
+/* Phase 2: original icon-grid hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:max(540px,calc(100svh - var(--header-height)));display:grid;place-items:center;background:#101e32;color:white;padding:80px 5% 100px;text-align:center}
+.hero-grid{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.hero-plane{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%) rotate(-12deg);display:grid;gap:12px}
+.hero-track{display:flex;gap:12px;width:max-content;animation:hero-drift 54s linear infinite}
+.hero-track:nth-child(even){animation-direction:reverse;animation-duration:66s}
+.hero-tile{width:clamp(150px,18vw,250px);aspect-ratio:1.65;flex:none;border:1px solid #a8cbef20;border-radius:6px;background:#203a56;display:grid;align-content:center;justify-items:center;gap:12px;color:#a8cbef;opacity:.65}
+.hero-tile svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hero-tile span{font-size:11px;letter-spacing:.13em;font-weight:600}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 48%,#101e32eb 0%,#101e32b8 35%,#101e3255 78%);pointer-events:none}
+.hero-content{max-width:1100px}
+.hero-kicker{font-size:clamp(10px,1.1vw,14px);font-weight:600;letter-spacing:.19em;color:var(--light-blue);margin:0 0 26px}
+.hero h1{font-size:clamp(48px,8.2vw,140px);line-height:.98;letter-spacing:-.06em;margin:0;font-weight:800}
+.hero h1 span{color:var(--light-blue)}
+.hero-description{font-size:clamp(15px,1.4vw,19px);line-height:1.65;max-width:490px;margin:30px auto;color:#e5edf6}
+.hero-cta{display:inline-flex;gap:14px;align-items:center;border:1px solid #a8cbef88;padding:15px 24px;font-size:14px;font-weight:600;transition:background .2s,color .2s}
+.hero-cta:hover{background:white;color:var(--navy)}
+.hero-pause{position:absolute;right:24px;bottom:24px;border:1px solid #a8cbef66;border-radius:24px;background:#142b49;color:white;padding:10px 16px;cursor:pointer;font-size:13px}
+.hero-pause[hidden]{display:none}
+.hero.is-paused .hero-track,.hero.is-offscreen .hero-track{animation-play-state:paused}
+@keyframes hero-drift{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 6px))}}
