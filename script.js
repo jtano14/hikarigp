@@ -11,3 +11,37 @@ document.addEventListener('keydown',event=>{
 if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){setMenu(false);toggle.focus();}
 });
 window.matchMedia('(max-width:800px)').addEventListener('change',()=>setMenu(false));
+
+/* Phase 2: decorative grid and motion controls */
+const hero=document.querySelector('.hero');
+if(hero){
+const plane=hero.querySelector('.hero-plane');
+const pause=hero.querySelector('.hero-pause');
+const icons=[
+['ENGINEERING','<path d="M5 25h30M9 25v-7a11 11 0 0 1 22 0v7M20 7v12M4 29h32"/>'],
+['CHEMICAL','<path d="M15 5h10M17 5v13L7 32q-2 4 4 4h18q6 0 4-4L23 18V5M12 27h16"/>'],
+['MANUFACTURING','<path d="M5 35V16l10 6V12l10 7V6h7v29zM10 28h4m5 0h4m5 0h4"/>'],
+['IT','<rect x="4" y="6" width="32" height="23" rx="2"/><path d="M20 29v6M12 35h16M15 13l-5 5 5 5m10-10 5 5-5 5"/>'],
+['FOOD &amp; BEVERAGE','<path d="M4 29h32M8 26a12 12 0 0 1 24 0M20 10v4M3 33h34"/>'],
+['CARE','<path d="M20 33L6 19C-2 8 12 2 20 12 28 2 42 8 34 19zM9 20h7l3-6 4 12 3-6h5"/>'],
+['GLOBAL TALENT','<circle cx="20" cy="20" r="15"/><ellipse cx="20" cy="20" rx="7" ry="15"/><path d="M5 20h30M9 11h22M9 29h22"/>']
+];
+for(let row=0;row<10;row++){
+const track=document.createElement('div');track.className='hero-track';
+const tiles=Array.from({length:14},(_,i)=>{const [label,shape]=icons[(i+row*3)%icons.length];return '<div class="hero-tile"><svg viewBox="0 0 40 40">'+shape+'</svg><span>'+label+'</span></div>';}).join('');
+track.innerHTML=tiles+tiles;plane.append(track);
+}
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+let paused=false;
+function syncMotion(){hero.classList.toggle('is-paused',paused||reduced.matches);pause.hidden=reduced.matches;pause.textContent=paused?'Play motion':'Pause motion';}
+pause.addEventListener('click',()=>{paused=!paused;syncMotion();});
+reduced.addEventListener('change',syncMotion);syncMotion();
+if('IntersectionObserver' in window){new IntersectionObserver(([entry])=>hero.classList.toggle('is-offscreen',!entry.isIntersecting)).observe(hero);}
+hero.addEventListener('pointermove',event=>{
+if(paused||reduced.matches||event.pointerType!=='mouse')return;
+const rect=hero.getBoundingClientRect();
+const x=(event.clientX-rect.left)/rect.width-.5,y=(event.clientY-rect.top)/rect.height-.5;
+plane.style.transform='translate(calc(-50% + '+x*24+'px),calc(-50% + '+y*24+'px)) rotate(-12deg)';
+});
+hero.addEventListener('pointerleave',()=>{plane.style.transform='';});
+}
