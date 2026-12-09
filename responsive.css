@@ -1,0 +1,9 @@
+@media(max-width:800px){
+:root{--header-height:64px}
+.menu-toggle{display:block}
+.site-nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:24px 5%;flex-direction:column;align-items:stretch;gap:20px;border-top:1px solid var(--silver)}
+.site-nav.is-open{display:flex}
+.contact-link{text-align:center}
+.preview h1{font-size:clamp(40px,10vw,76px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
